@@ -108,7 +108,10 @@ ElevenLabs. Primeiro 1 trecho de teste; só depois o resto. No máximo 2 geraç�
   silêncio, inventa movimento de boca. A cena em que a pessoa aparece **acaba 0,15 s depois do fim da voz** (medido com
   `silencedetect`), e se a cena precisar durar mais (ex.: cartão final), o resto mostra o **quadro congelado** de boca
   fechada. Conferir com `modelos/conferencia/conferir_boca_muda.py index.html` (falha se sobrar mais de 0,2 s). Medir
-  o "atraso" pelo som do vídeo da Higgsfield **não** prova a boca: o som dele é a nossa voz copiada.
+  o "atraso" pelo som do vídeo da Higgsfield **não** prova a boca: o som dele é a nossa voz **esticada** (às vezes com palavra repetida ou pronúncia
+  estranha). **Alinhar a boca à voz limpa:** transcrever o som do vídeo e a voz original com tempo por palavra e rodar
+  `modelos/conferencia/alinhar_boca.py <n> <atraso>`, que estica/encolhe o vídeo palavra por palavra (gera
+  `v<n>_k.mp4`); usar esse vídeo com a voz original. Nunca usar o som da Higgsfield no final.
 
 ## 6. Montar (HyperFrames, sem custo)
 
