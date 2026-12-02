@@ -105,12 +105,33 @@ Does not:
 | `skills/faisca-reels/` | the skill (`SKILL.md`) and templates (`modelos/`: draft generator, sound and caption checks, speech generation, and `flow/` for Google Flow videos) |
 | `CLAUDE-video.md` | video rules Claude follows |
 | `instalar/` | installers and guides for Mac and Windows |
+| `docs/TUTORIAL.md` | step-by-step tutorial from zero (in Portuguese) |
 | `docs/COMO-USAR.md` | guide for non-programmers |
 | `assets/faisca.svg` | the mascot |
 
 ## Credits
 
-Made by Daniel Manske. Uses the `editonny`, `hyperframes` and `higgsfield-*` skills, by their authors.
+Made by Daniel Manske (skill, templates, installers, guides and the Faísca mascot). The skill builds on the work of
+these people and companies:
+
+| Tool | By | Used for | License |
+| --- | --- | --- | --- |
+| [Claude Code](https://claude.com/claude-code) | Anthropic | Does all the work, by conversation | Anthropic product |
+| [HyperFrames](https://github.com/heygen-com/hyperframes) | HeyGen | Builds the video (HTML screens rendered to video) | Apache-2.0 |
+| [editonny](https://github.com/soumatheusgomes/editonny) | Matheus Gomes | Transcribes and edits video locally | MIT |
+| [Higgsfield CLI](https://github.com/higgsfield-ai/cli) and [skills](https://github.com/higgsfield-ai/skills) | Higgsfield AI | Photo and talking presenter (Wan 3.0 model, offered by Higgsfield) | MIT (paid service) |
+| [ElevenLabs](https://elevenlabs.io) | ElevenLabs | Voice | paid service |
+| [Google Flow](https://labs.google/flow) | Google | Optional route: presenter (Omni) and photos (Nano Banana) | Google service |
+| [whisper.cpp](https://github.com/ggml-org/whisper.cpp) and the [Whisper](https://github.com/openai/whisper) model | ggml-org and OpenAI | Transcription with word timings | MIT |
+| [FFmpeg](https://ffmpeg.org) | FFmpeg project | Cutting, measuring and joining sound and image | LGPL/GPL |
+| [GSAP](https://gsap.com) | GreenSock (Webflow) | Screen animations | own license, free |
+| [Inter](https://github.com/rsms/inter) | Rasmus Andersson | Font for screens and captions | OFL-1.1 |
+| [EB Garamond](https://fonts.google.com/specimen/EB+Garamond) | Georg Duffner and Octavio Pardo | Title font of theme A | OFL-1.1 |
+| [skills](https://github.com/vercel-labs/skills) (`npx skills`) | Vercel Labs | One-command skill install | MIT |
+
+The installer also uses [Homebrew](https://brew.sh), [Node.js](https://nodejs.org), [Python](https://www.python.org),
+[uv](https://github.com/astral-sh/uv) (Astral), [Git](https://git-scm.com) and the [GitHub CLI](https://cli.github.com).
+None of them is copied here: the installer downloads each one from its official source.
 
 ## License
 

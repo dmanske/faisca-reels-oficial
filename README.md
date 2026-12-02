@@ -10,6 +10,8 @@ formato (estrutura, ritmo, cortes, telas, legendas e animações) e escreve um r
 
 <p align="center"><img src="assets/faisca.svg" alt="Faísca, o mascote" width="120"></p>
 
+**Começando do zero?** Leia o [tutorial do zero](docs/TUTORIAL.md): o que é, o que precisa, como instalar e o primeiro vídeo.
+
 [English version](README.en.md)
 
 ## Instalar em 1 comando
@@ -102,12 +104,33 @@ Não faz:
 | `skills/faisca-reels/` | a skill (`SKILL.md`) e os moldes (`modelos/`: gerador de esboço, conferência de som e legenda, geração da fala e `flow/`, para os vídeos do Google Flow) |
 | `CLAUDE-video.md` | regras de vídeo que o Claude passa a seguir |
 | `instalar/` | instaladores e guias para Mac e Windows |
+| `docs/TUTORIAL.md` | tutorial do zero: o que é, contas, instalar e o primeiro vídeo |
 | `docs/COMO-USAR.md` | guia para quem não programa |
 | `assets/faisca.svg` | o mascote |
 
 ## Créditos
 
-Feito por Daniel Manske. Usa as skills `editonny`, `hyperframes` e `higgsfield-*`, de seus autores.
+Feito por Daniel Manske (skill, moldes, instaladores, guias e o mascote Faísca). A skill se apoia no trabalho destas
+pessoas e empresas:
+
+| Ferramenta | De quem | Para quê | Licença |
+| --- | --- | --- | --- |
+| [Claude Code](https://claude.com/claude-code) | Anthropic | Faz o trabalho todo, conversando | produto da Anthropic |
+| [HyperFrames](https://github.com/heygen-com/hyperframes) | HeyGen | Monta o vídeo (telas em HTML viram vídeo) | Apache-2.0 |
+| [editonny](https://github.com/soumatheusgomes/editonny) | Matheus Gomes | Transcreve e edita vídeo no computador | MIT |
+| [Higgsfield CLI](https://github.com/higgsfield-ai/cli) e [skills](https://github.com/higgsfield-ai/skills) | Higgsfield AI | Foto e apresentadora falando (modelo Wan 3.0, oferecido pela Higgsfield) | MIT (o serviço é pago) |
+| [ElevenLabs](https://elevenlabs.io) | ElevenLabs | Voz | serviço pago |
+| [Google Flow](https://labs.google/flow) | Google | Caminho opcional: apresentadora (Omni) e fotos (Nano Banana) | serviço do Google |
+| [whisper.cpp](https://github.com/ggml-org/whisper.cpp) e o modelo [Whisper](https://github.com/openai/whisper) | ggml-org e OpenAI | Transcrição com o tempo de cada palavra | MIT |
+| [FFmpeg](https://ffmpeg.org) | Projeto FFmpeg | Cortar, medir e juntar som e imagem | LGPL/GPL |
+| [GSAP](https://gsap.com) | GreenSock (Webflow) | Animações das telas | licença própria, gratuita |
+| [Inter](https://github.com/rsms/inter) | Rasmus Andersson | Fonte das telas e legendas | OFL-1.1 |
+| [EB Garamond](https://fonts.google.com/specimen/EB+Garamond) | Georg Duffner e Octavio Pardo | Fonte dos títulos do tema A | OFL-1.1 |
+| [skills](https://github.com/vercel-labs/skills) (`npx skills`) | Vercel Labs | Instala a skill com um comando | MIT |
+
+O instalador também usa [Homebrew](https://brew.sh), [Node.js](https://nodejs.org), [Python](https://www.python.org),
+[uv](https://github.com/astral-sh/uv) (Astral), [Git](https://git-scm.com) e o [GitHub CLI](https://cli.github.com).
+Nenhum desses programas vem copiado aqui: o instalador baixa cada um da fonte oficial.
 
 ## Licença
 
