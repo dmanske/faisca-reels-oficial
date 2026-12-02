@@ -1,0 +1,23 @@
+# Mídia e arquivos pesados (o vídeo de demonstração vai por link ou à parte)
+*.mp4
+*.mov
+*.mp3
+*.wav
+*.m4a
+*.png
+*.jpg
+*.jpeg
+
+# Segredos
+.env
+*.env
+
+# Trabalho local
+node_modules/
+renders/
+.hyperframes/
+__pycache__/
+.DS_Store
+
+# Mas o mascote (SVG) vai junto
+!assets/*.svg
