@@ -4,11 +4,14 @@ de boca ("boca falando sem voz"). Uso: python3 conferir_boca_muda.py index.html 
 import re, subprocess, sys
 html = open(sys.argv[1]).read()
 def fim_da_voz(mp3):
+    # só conta o silêncio que vai até o fim do arquivo: uma pausa no meio da fala não é o fim
     r = subprocess.run(['ffmpeg', '-v', 'info', '-i', mp3, '-af', 'silencedetect=noise=-40dB:d=0.12', '-f', 'null', '-'], capture_output=True, text=True).stderr
     dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', mp3], capture_output=True, text=True).stdout)
     ini = [float(x) for x in re.findall(r'silence_start: ([\d.]+)', r)]
-    finais = [s for s in ini if s > dur * 0.5]
-    return finais[-1] if finais else dur
+    fim = [float(x) for x in re.findall(r'silence_end: ([\d.]+)', r)]
+    if ini and (len(fim) < len(ini) or fim[-1] >= dur - 0.05):
+        return ini[-1]
+    return dur
 erros = 0
 for m in re.finditer(r'<video id="s(\d)v"[^>]*data-start="([\d.]+)"[^>]*data-duration="([\d.]+)"', html):
     n, ini, D = int(m.group(1)), float(m.group(2)), float(m.group(3))

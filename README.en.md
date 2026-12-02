@@ -66,6 +66,8 @@ Prices change; check each service's site.
 
 - **Higgsfield** (presenter speaking, Wan 3.0 at 480p): about **0.75 credit per second**. Example: a 40 s Reels with
   her speaking only at the start and the end (about 16 s) costs **about 12 credits**. Her photo, about 2 credits.
+- **Google Flow** (another way to make the presenter, Omni 1.2): about **3 credits per second** at 720p, a third of
+  that at 360p; photos are free. The voice is the video's own.
 - **ElevenLabs** (voice): billed in characters. A 40 s Reels is about **650 characters**.
 - **Claude Code:** your Claude plan.
 - **Everything else is local and free:** transcribing, breakdown, draft, preview, sound checks, assembly, captions.
@@ -100,7 +102,7 @@ Does not:
 
 | Folder | Purpose |
 | --- | --- |
-| `skills/faisca-reels/` | the skill (`SKILL.md`) and templates (`modelos/`: draft generator, sound and caption checks, speech generation) |
+| `skills/faisca-reels/` | the skill (`SKILL.md`) and templates (`modelos/`: draft generator, sound and caption checks, speech generation, and `flow/` for Google Flow videos) |
 | `CLAUDE-video.md` | video rules Claude follows |
 | `instalar/` | installers and guides for Mac and Windows |
 | `docs/COMO-USAR.md` | guide for non-programmers |

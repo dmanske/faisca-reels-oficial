@@ -79,6 +79,8 @@ Os preços mudam; confira no site de cada serviço.
 - Higgsfield (Wan 3.0, 480p): **uns 0,75 crédito por segundo** de apresentadora falando. Exemplo: um Reels de 40
   segundos com ela falando só no começo e no fim (uns 16 s) gasta **uns 12 créditos**. Com ela falando o vídeo todo,
   uns 30. A foto dela custa uns 2 créditos.
+- Google Flow (se preferir fazer a apresentadora lá): uns 3 créditos por segundo em 720p; as fotos são de graça. A
+  skill te passa o prompt pronto e você gera no site do Flow.
 - ElevenLabs: os caracteres do texto falado (um Reels de 40 segundos tem uns 650 caracteres), mais a música, se ela for
   gerada lá.
 - Tudo o mais (transcrever, o esboço, conferir, montar, legendar) é feito no seu computador e **não custa nada**.

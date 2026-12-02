@@ -30,14 +30,18 @@ GAP = 0.35
 FOLGA = 0.15   # a cena da pessoa acaba logo depois da voz: no silêncio a IA inventa boca mexendo
 
 def fim_da_voz(mp3):
-    # onde a voz de fato termina (sem o silêncio do fim do arquivo)
+    # onde a voz de fato termina: só conta o silêncio que vai até o fim do arquivo
+    # (uma pausa no meio da fala não é o fim; antes, a fala era cortada e a próxima entrava por cima)
     import re as _re
     r = subprocess.run(['ffmpeg', '-v', 'info', '-i', mp3, '-af', 'silencedetect=noise=-40dB:d=0.12', '-f', 'null', '-'],
                        capture_output=True, text=True, cwd=AQUI).stderr
     total = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', mp3],
                                  capture_output=True, text=True, cwd=AQUI).stdout)
-    ini = [float(x) for x in _re.findall(r'silence_start: ([\d.]+)', r) if float(x) > total * 0.5]
-    return ini[-1] if ini else total
+    ini = [float(x) for x in _re.findall(r'silence_start: ([\d.]+)', r)]
+    fim = [float(x) for x in _re.findall(r'silence_end: ([\d.]+)', r)]
+    if ini and (len(fim) < len(ini) or fim[-1] >= total - 0.05):
+        return ini[-1]
+    return total
 
 TEMAS = {
     # A: o do Reels pronto (bege, terracota, serifa)
@@ -80,7 +84,7 @@ def eh_painel(c):
         return 'linhas' in c
     return c['tipo'] == 'tela'
 
-t = 0.2; html, tl, sons = [], [], []
+t = 0.0; html, tl, sons = [], [], []   # começa direto na 1ª cena: com 0,2 s o vídeo abria com quadros pretos
 for n, c in enumerate(CENAS, 1):
     d = dur(f'assets/audio/l{n}.mp3'); fv = fim_da_voz(f'assets/audio/l{n}.mp3'); ini = t
     fim = t + fv + FOLGA + (1.0 if n == len(CENAS) else 0)
@@ -96,7 +100,8 @@ for n, c in enumerate(CENAS, 1):
         if FORMATO == 'falando' and FINAL:
             VIDEOS.append(f'<video id="{sid}v" class="clip falando baixo" src="assets/video/v{n}.mp4" muted playsinline data-start="{ini:.2f}" data-media-start="0" data-duration="{min(D, fv + FOLGA):.2f}" data-track-index="2"></video>')
             if D > fv + FOLGA + 0.05:   # o resto da cena: quadro congelado de boca fechada
-                subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{fv + FOLGA - 0.04:.2f}', '-i', f'assets/video/v{n}.mp4', '-frames:v', '1', f'assets/img/congela{n}.jpg'], cwd=AQUI)
+                quadro = min(fv + FOLGA - 0.04, dur(f'assets/video/v{n}.mp4') - 0.12)   # nunca depois do fim do vídeo
+                subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{quadro:.2f}', '-i', f'assets/video/v{n}.mp4', '-frames:v', '1', f'assets/img/congela{n}.jpg'], cwd=AQUI)
                 VIDEOS.append(f'<img id="{sid}q" class="clip falando baixo" src="assets/img/congela{n}.jpg" data-start="{ini + fv + FOLGA:.2f}" data-duration="{D - fv - FOLGA:.2f}" data-track-index="8">')
         html.append(f'''<div class="clip cena tela{meia}" id="{sid}" data-start="{ini:.2f}" data-duration="{D:.2f}" data-track-index="1">
   <div class="topo"><span class="chip"><b>{c["chip"]}</b></span><div class="tit">{c["tit"]}</div></div>
@@ -118,7 +123,8 @@ for n, c in enumerate(CENAS, 1):
         if FINAL:
             VIDEOS.append(f'<video id="{sid}v" class="clip falando cheio" src="assets/video/v{n}.mp4" muted playsinline data-start="{ini:.2f}" data-media-start="0" data-duration="{min(D, fv + FOLGA):.2f}" data-track-index="2"></video>')
             if D > fv + FOLGA + 0.05:   # o resto da cena: quadro congelado de boca fechada
-                subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{fv + FOLGA - 0.04:.2f}', '-i', f'assets/video/v{n}.mp4', '-frames:v', '1', f'assets/img/congela{n}.jpg'], cwd=AQUI)
+                quadro = min(fv + FOLGA - 0.04, dur(f'assets/video/v{n}.mp4') - 0.12)   # nunca depois do fim do vídeo
+                subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{quadro:.2f}', '-i', f'assets/video/v{n}.mp4', '-frames:v', '1', f'assets/img/congela{n}.jpg'], cwd=AQUI)
                 VIDEOS.append(f'<img id="{sid}q" class="clip falando cheio" src="assets/img/congela{n}.jpg" data-start="{ini + fv + FOLGA:.2f}" data-duration="{D - fv - FOLGA:.2f}" data-track-index="8">')
             html.append(f'<div class="clip cena transp" id="{sid}" data-start="{ini:.2f}" data-duration="{D:.2f}" data-track-index="1">{card}</div>')
         else:

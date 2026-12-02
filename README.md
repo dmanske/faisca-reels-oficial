@@ -64,6 +64,8 @@ Os preços mudam: confira no site de cada serviço.
 
 - **Higgsfield** (apresentadora falando, Wan 3.0 em 480p): cerca de **0,75 crédito por segundo**. Exemplo: um Reels de
   40 s com ela falando só no começo e no fim (uns 16 s) custa **cerca de 12 créditos**. A foto dela, uns 2 créditos.
+- **Google Flow** (outro caminho para a apresentadora, Omni 1.2): uns **3 créditos por segundo** em 720p, um terço em
+  360p; as fotos saem de graça. A voz é a do próprio vídeo.
 - **ElevenLabs** (voz): conta em caracteres. Um Reels de 40 s tem uns **650 caracteres**.
 - **Claude Code:** o seu plano do Claude.
 - **O resto é local e grátis:** transcrever, desmontar, esboço, prévia, conferir som, montar e legendar.
@@ -97,7 +99,7 @@ Não faz:
 
 | Pasta | Para quê |
 | --- | --- |
-| `skills/faisca-reels/` | a skill (`SKILL.md`) e os moldes (`modelos/`: gerador de esboço, conferência de som e legenda, geração da fala) |
+| `skills/faisca-reels/` | a skill (`SKILL.md`) e os moldes (`modelos/`: gerador de esboço, conferência de som e legenda, geração da fala e `flow/`, para os vídeos do Google Flow) |
 | `CLAUDE-video.md` | regras de vídeo que o Claude passa a seguir |
 | `instalar/` | instaladores e guias para Mac e Windows |
 | `docs/COMO-USAR.md` | guia para quem não programa |

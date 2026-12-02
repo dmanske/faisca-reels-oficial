@@ -113,6 +113,30 @@ ElevenLabs. Primeiro 1 trecho de teste; só depois o resto. No máximo 2 geraç�
   `modelos/conferencia/alinhar_boca.py <n> <atraso>`, que estica/encolhe o vídeo palavra por palavra (gera
   `v<n>_k.mp4`); usar esse vídeo com a voz original. Nunca usar o som da Higgsfield no final.
 
+### Outro caminho: apresentadora pelo Google Flow (Omni)
+
+Serve para quem tem o Google Flow (plano do Google com créditos de IA). Nos testes, o Omni manteve o rosto da
+apresentadora do começo ao fim, e as fotos de cena saem de graça (Nano Banana). A diferença: **a voz é a do próprio
+vídeo** (o Omni fala o texto do prompt), não a da ElevenLabs.
+
+- **Foto:** gerar no Flow, como imagem (0 crédito), a partir da foto aprovada da apresentadora, com a mesma roupa.
+- **Um vídeo por cena:** Omni 1.2, 720p, 9:16, 1 variante, a foto como quadro de início. No prompt (em inglês), a fala
+  em português marcada segundo a segundo (`0-2s: "…"`), "static camera, no cuts", "no text, no subtitles, no music".
+  Custo de referência: 3 créditos por segundo em 720p (até 10 s), um terço em 360p para teste. Mostrar o custo antes.
+- Quem gera é o usuário, no site do Flow: a skill entrega o prompt pronto para colar e o caminho da foto. Ele salva os
+  vídeos como `T1….mp4`, `T2….mp4`… (um por cena, na ordem do `cenas.json`).
+- **Preparar:** `python3 modelos/flow/prep_flow.py <pasta do esboço> <pasta dos trechos> 1.3`. Ele corta cada trecho no
+  fim da fala, acelera 1,3× (o Omni fala devagar), grava `assets/video/v<n>.mp4` e `assets/audio/l<n>.mp3` e casa a
+  fala com as legendas (`dados/palavras.json`). Conferir as linhas "ouvido": se a IA trocou uma palavra, aparece ali.
+- Depois, igual ao caminho normal: `python3 gerar.py <formato> <tema> final`, renderizar e
+  `modelos/flow/finalizar.sh <render.mp4> <final.mp4>` (volume em −14 LUFS, mede e transcreve para conferir).
+- Conferir cada trecho do Flow quadro a quadro antes de usar (8 quadros por segundo): rosto igual, nada sumindo,
+  boca acompanhando a fala.
+
+**Voz de outra pessoa num vídeo que já fala** (só com a autorização dela): em vez de clonar e gerar a fala do zero
+(costuma soar artificial), usar o **trocador de voz da ElevenLabs** (speech-to-speech) sobre a fala do próprio vídeo.
+Ele troca só o timbre e mantém o tempo, então a boca continua certa.
+
 ## 6. Montar (HyperFrames, sem custo)
 
 - Rodar `python3 gerar.py <formato> <tema> final 05-versoes/v01.html`: troca a foto parada pelos vídeos dela falando
