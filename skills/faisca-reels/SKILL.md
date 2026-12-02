@@ -104,6 +104,12 @@ ElevenLabs. Primeiro 1 trecho de teste; só depois o resto. No máximo 2 geraç�
   `--audio`, `--resolution 480p`). Trocar a descrição da apresentadora pela da foto dele, **igual em todos os trechos**.
 - Conferir a boca: `python3 modelos/conferir-atraso.py vN.mp4 aN.mp3` (o normal é 0 a 0,05 s) e uma grade de quadros.
 
+- **A boca não pode mexer sem voz:** a Higgsfield recebe cada fala completada com silêncio até segundo inteiro e, nesse
+  silêncio, inventa movimento de boca. A cena em que a pessoa aparece **acaba 0,15 s depois do fim da voz** (medido com
+  `silencedetect`), e se a cena precisar durar mais (ex.: cartão final), o resto mostra o **quadro congelado** de boca
+  fechada. Conferir com `modelos/conferencia/conferir_boca_muda.py index.html` (falha se sobrar mais de 0,2 s). Medir
+  o "atraso" pelo som do vídeo da Higgsfield **não** prova a boca: o som dele é a nossa voz copiada.
+
 ## 6. Montar (HyperFrames, sem custo)
 
 - Rodar `python3 gerar.py <formato> <tema> final 05-versoes/v01.html`: troca a foto parada pelos vídeos dela falando
